@@ -1,5 +1,4 @@
 using Hostpanel.Sdk.Plugins.Enums;
-using Hostpanel.Sdk.Plugins.Provisioning;
 using Innovayse.Hostpanel.Plugins.Pterodactyl.Domain;
 using Innovayse.Hostpanel.Plugins.Pterodactyl.Tests.Support;
 
