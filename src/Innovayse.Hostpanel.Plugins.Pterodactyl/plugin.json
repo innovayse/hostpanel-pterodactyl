@@ -1,0 +1,71 @@
+{
+  "manifestVersion": 2,
+  "id": "pterodactyl",
+  "name": "Pterodactyl",
+  "version": "1.0.0",
+  "author": "Innovayse",
+  "description": "Game servers on a Pterodactyl panel: create a server from an egg with the limits of the package and its panel user, suspend, unsuspend, delete, change the build limits and test the connection.",
+  "type": "Provisioning",
+  "category": "Hosting / Provisioning",
+  "color": "#10529f",
+  "tags": ["game-servers", "provisioning", "pterodactyl", "containers"],
+  "icon": "assets/icon.svg",
+  "entryPoint": "Innovayse.Hostpanel.Plugins.Pterodactyl.Application.PterodactylProvisioningProvider",
+  "sdkVersion": "1.0",
+  "license": "Proprietary",
+  "sdkPackageVersion": "3.19.0",
+  "minHostVersion": "0.12.0",
+  "permissions": [],
+  "documentationUrl": "https://github.com/innovayse/hostpanel-pterodactyl#readme",
+  "supportUrl": "https://github.com/innovayse/hostpanel-pterodactyl/issues",
+  "showInIntegrations": true,
+  "integrationsCategory": "Provisioning",
+  "capabilities": [
+    "provisioningPanel",
+    "provisioningPanelReinstall",
+    "provisioningPanelAccountRules"
+  ],
+  "serverModules": [
+    "pterodactyl"
+  ],
+  "settings": [
+    {
+      "key": "package_plans",
+      "label": "setting.packagePlans",
+      "type": "textarea",
+      "required": false,
+      "description": "setting.packagePlans.help",
+      "placeholder": "{\"starter\": {\"nest\": 1, \"egg\": 3, \"location\": 1, \"memory\": 2048, \"swap\": 0, \"disk\": 10240, \"io\": 500, \"cpu\": 100, \"databases\": 1, \"backups\": 1, \"allocations\": 1}}"
+    }
+  ],
+  "serverSettings": [
+    {
+      "key": "package_plans",
+      "label": "serverSetting.packagePlans",
+      "type": "textarea",
+      "required": false,
+      "description": "serverSetting.packagePlans.help",
+      "placeholder": "{\"starter\": {\"nest\": 1, \"egg\": 3, \"location\": 1, \"memory\": 2048, \"swap\": 0, \"disk\": 10240, \"io\": 500, \"cpu\": 100, \"databases\": 1, \"backups\": 1, \"allocations\": 1}}"
+    }
+  ],
+  "locales": {
+    "en": {
+      "setting.packagePlans": "Package plans (deprecated, fallback)",
+      "setting.packagePlans.help": "Deprecated: egg and location ids differ per panel, so set the package plans on each server instead. Used only for a server that has no package plans of its own. A JSON object that maps each product package name to its plan (see the server setting).",
+      "serverSetting.packagePlans": "Package plans",
+      "serverSetting.packagePlans.help": "A JSON object that maps each product package name to what this panel builds for it: nest and egg ids, the location id the panel deploys to, memory, swap and disk in MiB, the IO weight (10 to 1000), CPU in percent of one core, the number of databases, backups and allocations, and optionally a docker image, a startup command and egg variables under environment. When set, it replaces the global package plans for this server; a package that is not listed is refused."
+    },
+    "ru": {
+      "setting.packagePlans": "Планы пакетов (устарело, запасной вариант)",
+      "setting.packagePlans.help": "Устарело: id яиц (egg) и локаций различаются между панелями, поэтому задавайте планы пакетов для каждого сервера. Используется только для сервера, у которого нет собственных планов пакетов. JSON-объект, который сопоставляет имени каждого пакета продукта его план (см. настройку сервера).",
+      "serverSetting.packagePlans": "Планы пакетов",
+      "serverSetting.packagePlans.help": "JSON-объект, который сопоставляет имени каждого пакета продукта то, что эта панель для него создаёт: id гнезда (nest) и яйца (egg), id локации, в которую панель развёртывает сервер, память, swap и диск в МиБ, вес IO (от 10 до 1000), CPU в процентах одного ядра, число баз данных, резервных копий и выделений портов, а также, по желанию, docker-образ, команду запуска и переменные яйца в environment. Если задан, он заменяет глобальные планы пакетов для этого сервера; пакет, которого нет в списке, отклоняется."
+    },
+    "hy": {
+      "setting.packagePlans": "Փաթեթների պլաններ (հնացած, պահուստային)",
+      "setting.packagePlans.help": "Հնացած է. egg-ի և location-ի id-ները տարբեր պանելներում տարբեր են, ուստի փաթեթների պլանները սահմանեք յուրաքանչյուր սերվերի համար։ Օգտագործվում է միայն այն սերվերի համար, որը չունի իր սեփական փաթեթների պլանները։ JSON օբյեկտ, որը ապրանքի յուրաքանչյուր փաթեթի անվանը համապատասխանեցնում է դրա պլանը (տե՛ս սերվերի կարգավորումը)։",
+      "serverSetting.packagePlans": "Փաթեթների պլաններ",
+      "serverSetting.packagePlans.help": "JSON օբյեկտ, որը ապրանքի յուրաքանչյուր փաթեթի անվանը համապատասխանեցնում է այն, ինչ այս պանելը ստեղծում է դրա համար՝ nest-ի և egg-ի id-ները, տեղակայման location-ի id-ն, հիշողությունը, swap-ը և սկավառակը ՄիԲ-ով, IO-ի կշիռը (10-ից 1000), CPU-ն մեկ միջուկի տոկոսով, տվյալների բազաների, պահուստային պատճենների և պորտերի թիվը, ինչպես նաև ըստ ցանկության docker պատկերը, մեկնարկի հրամանը և egg-ի փոփոխականները environment-ում։ Եթե սահմանված է, այս սերվերի համար փոխարինում է գլոբալ փաթեթների պլաններին․ ցանկում չգտնվող փաթեթը մերժվում է։"
+    }
+  }
+}
