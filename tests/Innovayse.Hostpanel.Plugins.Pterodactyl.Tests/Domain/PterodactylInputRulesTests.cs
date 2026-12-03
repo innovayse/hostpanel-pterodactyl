@@ -28,9 +28,8 @@ public sealed class PterodactylInputRulesTests
     [InlineData("ab c")]
     [InlineData("ab@c")]
     [InlineData("äbc")]
-    [InlineData("abc
-")]
-    [InlineData("abc")]
+    [InlineData("abc\n")]
+    [InlineData("abc\r")]
     public void IsUsername_PanelRefuses_IsFalse(string? username)
     {
         Assert.False(PterodactylInputRules.IsUsername(username));
@@ -77,8 +76,7 @@ public sealed class PterodactylInputRulesTests
     [InlineData("A-B", false)]
     [InlineData("", false)]
     [InlineData(null, false)]
-    [InlineData("SERVER_JARFILE
-", false)]
+    [InlineData("SERVER_JARFILE\n", false)]
     public void IsVariableName_Name_FollowsThePanelRule(string? name, bool expected)
     {
         Assert.Equal(expected, PterodactylInputRules.IsVariableName(name));
