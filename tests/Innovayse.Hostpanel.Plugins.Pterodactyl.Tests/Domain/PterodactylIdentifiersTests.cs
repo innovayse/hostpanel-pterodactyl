@@ -62,16 +62,16 @@ public sealed class PterodactylIdentifiersTests
     /// <param name="status">The status.</param>
     /// <param name="expected">The state.</param>
     [Theory]
-    [InlineData(null, PterodactylServerState.Ready)]
-    [InlineData("installing", PterodactylServerState.Installing)]
-    [InlineData("install_failed", PterodactylServerState.InstallFailed)]
-    [InlineData("reinstall_failed", PterodactylServerState.ReinstallFailed)]
-    [InlineData("suspended", PterodactylServerState.Suspended)]
-    [InlineData("restoring_backup", PterodactylServerState.RestoringBackup)]
-    [InlineData("transferring", PterodactylServerState.Unknown)]
-    public void ServerStates_Parse_MapsThePanelStatus(string? status, PterodactylServerState expected)
+    [InlineData(null, nameof(PterodactylServerState.Ready))]
+    [InlineData("installing", nameof(PterodactylServerState.Installing))]
+    [InlineData("install_failed", nameof(PterodactylServerState.InstallFailed))]
+    [InlineData("reinstall_failed", nameof(PterodactylServerState.ReinstallFailed))]
+    [InlineData("suspended", nameof(PterodactylServerState.Suspended))]
+    [InlineData("restoring_backup", nameof(PterodactylServerState.RestoringBackup))]
+    [InlineData("transferring", nameof(PterodactylServerState.Unknown))]
+    public void ServerStates_Parse_MapsThePanelStatus(string? status, string expected)
     {
-        Assert.Equal(expected, PterodactylServerStates.Parse(status));
+        Assert.Equal(expected, PterodactylServerStates.Parse(status).ToString());
     }
 
     /// <summary>The state values are written down and never change.</summary>
