@@ -138,15 +138,27 @@ internal sealed partial class FakePterodactyl : HttpMessageHandler
 
         if (request.Headers.Authorization?.ToString() != "Bearer " + Key)
         {
-            return Error(HttpStatusCode.Unauthorized, "AuthenticationException", "Unauthenticated.");
+            return Answer(request, Error(HttpStatusCode.Unauthorized, "AuthenticationException", "Unauthenticated."));
         }
 
         if (Broken)
         {
-            return Error(HttpStatusCode.InternalServerError, "HttpException", "An unexpected error was encountered.");
+            return Answer(
+                request,
+                Error(HttpStatusCode.InternalServerError, "HttpException", "An unexpected error was encountered."));
         }
 
-        return Route(request.Method.Method, uri, body);
+        return Answer(request, Route(request.Method.Method, uri, body));
+    }
+
+    /// <summary>Tells the answer which request it answers, as a real handler does.</summary>
+    /// <param name="request">The request.</param>
+    /// <param name="response">The answer.</param>
+    /// <returns>The same answer.</returns>
+    private static HttpResponseMessage Answer(HttpRequestMessage request, HttpResponseMessage response)
+    {
+        response.RequestMessage ??= request;
+        return response;
     }
 
     /// <summary>Answers the route of a request.</summary>
