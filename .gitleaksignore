@@ -1,0 +1,2 @@
+# gitleaks false positives, reviewed: test fixtures with synthetic or documented sample values, PEM marker strings, format samples and character alphabets. No live credential.
+c2a7fa7f7c499f27c955853258b424e6e9366389:tests/Innovayse.Hostpanel.Plugins.Pterodactyl.Tests/Support/FakePterodactyl.cs:generic-api-key:17
